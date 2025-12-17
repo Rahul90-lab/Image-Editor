@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <div class="container">
+        <!-- GitHub Link -->
+        <a href="https://github.com/Rahul90-lab" target="_blank" class="github-link" title="Visit GitHub">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+        </a>
+
+        <header class="header">
+            <h1>✨ ProEdit</h1>
+            <p class="subtitle">Professional Image Editing Suite</p>
+        </header>
+
+        <div class="editor-wrapper">
+            <!-- Canvas Area - Main Display -->
+            <div class="canvas-wrapper">
+                <div class="canvas-container">
+                    <canvas id="canvas" width="800" height="600"></canvas>
+                    <div id="cropOverlay" class="crop-overlay" style="display:none;">
+                        <div id="cropBox" class="crop-box"></div>
+                    </div>
+                    <div class="placeholder" id="placeholder">
+                        <p>📸 Upload an image to start editing</p>
+                        <p class="upload-hint">Click to upload or drag & drop</p>
+                    </div>
+                </div>
+                <div class="canvas-info">
+                    <span id="imageInfo">No image loaded</span>
+                </div>
+            </div>
+
+            <!-- Toolbar - Controls -->
+            <div class="toolbar">
+                <div class="toolbar-section">
+                    <h3>File</h3>
+                    <div class="btn-group">
+                        <input type="file" id="imageInput" accept="image/*" style="display:none">
+                        <button class="btn btn-primary" id="uploadBtn" onclick="document.getElementById('imageInput').click()">
+                            📁 Upload Image
+                        </button>
+                        <button class="btn btn-secondary" id="downloadBtn" onclick="downloadImage()" disabled>
+                            ⬇️ Download
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn" onclick="resetImage()" disabled>
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section" id="recentSection" style="display:none;">
+                    <h3>Recent Uploads</h3>
+                    <div id="recentList" class="recent-list"></div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Light & Exposure</h3>
+                    <div class="control-group">
+                        <label>Brightness</label>
+                        <input type="range" id="brightness" min="0" max="200" value="100" class="slider">
+                        <span id="brightnessValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Contrast</label>
+                        <input type="range" id="contrast" min="0" max="200" value="100" class="slider">
+                        <span id="contrastValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Saturation</label>
+                        <input type="range" id="saturation" min="0" max="200" value="100" class="slider">
+                        <span id="saturationValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Hue Rotate</label>
+                        <input type="range" id="hue" min="0" max="360" value="0" class="slider">
+                        <span id="hueValue">0°</span>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Effects</h3>
+                    <div class="control-group">
+                        <label>Blur</label>
+                        <input type="range" id="blur" min="0" max="20" value="0" class="slider">
+                        <span id="blurValue">0px</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Grayscale</label>
+                        <input type="range" id="grayscale" min="0" max="100" value="0" class="slider">
+                        <span id="grayscaleValue">0%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Sepia</label>
+                        <input type="range" id="sepia" min="0" max="100" value="0" class="slider">
+                        <span id="sepiaValue">0%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Invert</label>
+                        <input type="range" id="invert" min="0" max="100" value="0" class="slider">
+                        <span id="invertValue">0%</span>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Transform</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="rotateImage(90)">🔄 Rotate 90°</button>
+                        <button class="btn btn-secondary" onclick="flipImageH()">↔️ Flip H</button>
+                        <button class="btn btn-secondary" onclick="flipImageV()">↕️ Flip V</button>
+                    </div>
+                    <div class="control-group">
+                        <label>Scale</label>
+                        <input type="range" id="scale" min="10" max="200" value="100" class="slider">
+                        <span id="scaleValue">100%</span>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Crop</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="toggleCropMode()" id="cropBtn">✂️ Crop Mode</button>
+                        <button class="btn btn-success" id="applyCropBtn" onclick="applyCrop()" style="display:none;">✓ Apply Crop</button>
+                        <button class="btn btn-danger" id="cancelCropBtn" onclick="cancelCrop()" style="display:none;">✕ Cancel</button>
+                    </div>
+                    <div id="cropPresets" class="crop-presets">
+                        <label>Presets:</label>
+                        <button class="btn btn-sm" onclick="setCropAspect(1, '1:1')">1:1</button>
+                        <button class="btn btn-sm" onclick="setCropAspect(16/9, '16:9')">16:9</button>
+                        <button class="btn btn-sm" onclick="setCropAspect(4/3, '4:3')">4:3</button>
+                        <button class="btn btn-sm" onclick="setCropAspect(3/2, '3:2')">3:2</button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Advanced Adjustments</h3>
+                    <div class="control-group">
+                        <label>Opacity</label>
+                        <input type="range" id="opacity" min="0" max="100" value="100" class="slider">
+                        <span id="opacityValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Exposure</label>
+                        <input type="range" id="exposure" min="50" max="150" value="100" class="slider">
+                        <span id="exposureValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Vibrance</label>
+                        <input type="range" id="vibrance" min="0" max="200" value="100" class="slider">
+                        <span id="vibranceValue">100%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Warmth</label>
+                        <input type="range" id="warmth" min="-50" max="50" value="0" class="slider">
+                        <span id="warmthValue">0</span>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Presets</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('vintage')">📷 Vintage</button>
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('cool')">❄️ Cool</button>
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('warm')">☀️ Warm</button>
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('bw')">⚫ B&W</button>
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('vivid')">🎨 Vivid</button>
+                        <button class="btn btn-secondary btn-sm" onclick="applyPreset('fade')">🌫️ Fade</button>
+                    </div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>History</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="undoBtn" onclick="undoChange()" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
+                        <button class="btn btn-secondary" id="redoBtn" onclick="redoChange()" disabled title="Redo (Ctrl+Y or Ctrl+Shift+Z)">↷ Redo</button>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+
+                <div class="toolbar-section">
+                    <h3>Format & Export</h3>
+                    <div class="control-group">
+                        <label>Format</label>
+                        <select id="exportFormat" class="input-number" style="padding: 0.5rem; background-color: var(--bg-tertiary-color); color: var(--text-primary); border: 1px solid var(--bg-tertiary-color); border-radius: 4px;">
+                            <option value="png">PNG</option>
+                            <option value="jpg">JPG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Quality</label>
+                        <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.95" class="slider">
+                        <span id="qualityValue">95%</span>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

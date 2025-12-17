@@ -1,0 +1,31 @@
+{
+  "name": "proedit",
+  "version": "1.0.0",
+  "description": "Professional Image Editor - A modern, feature-rich web-based image editor built with vanilla JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "image-editor",
+    "photo-editor",
+    "canvas",
+    "web-app",
+    "vanilla-js",
+    "image-processing",
+    "filters",
+    "crop",
+    "resize"
+  ],
+  "author": "Rahul",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahul90-lab/Image-Editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahul90-lab/Image-Editor/issues"
+  },
+  "homepage": "https://github.com/Rahul90-lab/Image-Editor"
+}
